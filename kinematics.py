@@ -63,6 +63,7 @@ if __name__=="__main__":
                             ("turn CCW", (0, 0, 1.0)), ("combined", (0.2, -0.1, 0.5))]:
             wheels=kin.inverse_kinematics(*twist)
             print(f"{name:12s} twist (vx, vy, w) = {twist} -> wheels [fl, fr, rl, rr] (rad/s) = {np.round(wheels, 3)}")
+            # this should be forward [6,6,6,6], strafe-left [−6,6,6,−6], CCW [−4,4,−4,4] rad/s
 
 
         # check saturation. Max speed is 12 rad/sec, so any speed above
