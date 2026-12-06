@@ -22,7 +22,9 @@ class particle_filter:
                  global_candidates=200000, free_clearance=0.125):
 
         self.map=map_utilities
+        # 2D grid matching arena scored 0-1
         self.likelihood=self.map.make_likelihood_field()
+        # occupancy map (1 for wall, 0 for no wall)
         self.occupancy=self.map.getOccupancy().astype(float)
         self.N=int(num_particles)
         self.rng=np.random.default_rng()
@@ -30,14 +32,14 @@ class particle_filter:
         # motion model noise: the std grows with how far the robot moved in the step
         #   sigma_xy    = alpha_trans * |d_xy|  + alpha_rot_to_trans * |d_theta|
         #   sigma_theta = alpha_rot * |d_theta| + alpha_trans_to_rot * |d_xy|
-        self.alpha_trans=alpha_trans
-        self.alpha_rot=alpha_rot
-        self.alpha_rot_to_trans=alpha_rot_to_trans
-        self.alpha_trans_to_rot=alpha_trans_to_rot
+        self.alpha_trans=alpha_trans # how translation leads to pos noise
+        self.alpha_rot=alpha_rot # how rotation leads to heading noise
+        self.alpha_rot_to_trans=alpha_rot_to_trans # spinning produces some trans error
+        self.alpha_trans_to_rot=alpha_trans_to_rot # translation produces some heading error
 
         # measurement model: mixture of the likelihood field (z_hit) and random returns (z_rand)
-        self.z_hit=z_hit
-        self.z_rand=z_rand
+        self.z_hit=z_hit # % trust in likelihood field
+        self.z_rand=z_rand # % trust in random noise
         self.likelihood_power=likelihood_power
         self.obstacle_log_penalty=obstacle_log_penalty
 
