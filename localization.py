@@ -41,6 +41,8 @@ class localization(Node):
         if type==rawSensors:
             self.initRawSensors();
         elif type==particleFilter:
+            # to update num of particles
+            #self.initParticleFilter(init_pose, num_particles=50)
             self.initParticleFilter(init_pose, num_particles)
         else:
             print("We don't have this type for localization", sys.stderr)
@@ -55,6 +57,9 @@ class localization(Node):
 
         # the particle filter (particle_filter.py) on the likelihood field of the map
         m_utilites=mapManipulator("arena.yaml", laser_sig=0.1)
+
+        # to change alpha_rot
+        # self.pf=particle_filter(m_utilites, num_particles=num_particles, init_pose=init_pose, alpha_rot=0.01)
         self.pf=particle_filter(m_utilites, num_particles=num_particles, init_pose=init_pose)
 
         # it runs after the robot moved 3 cm or turned 0.05 rad
