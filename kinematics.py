@@ -11,8 +11,7 @@ class mecanum_kinematics:
 
     def __init__(self, wheel_radius=0.05, lx=0.10, ly=0.10, max_wheel_speed=12.0):
 
-        # Part 1: Complete the missing parts
-        # added in the assignment of the half wheel spacing
+        # assign instance variables
         self.r=wheel_radius
         self.lx=lx
         self.ly=ly
@@ -64,3 +63,9 @@ if __name__=="__main__":
                             ("turn CCW", (0, 0, 1.0)), ("combined", (0.2, -0.1, 0.5))]:
             wheels=kin.inverse_kinematics(*twist)
             print(f"{name:12s} twist (vx, vy, w) = {twist} -> wheels [fl, fr, rl, rr] (rad/s) = {np.round(wheels, 3)}")
+
+
+        # check saturation. Max speed is 12 rad/sec, so any speed above
+        # 12 x 0.05 (w x r) = 0.6 m/s should trigger saturation
+        wheels=kin.inverse_kinematics(1,0,0)
+        print(f"saturated speeds: {kin.saturate(wheels)}")
