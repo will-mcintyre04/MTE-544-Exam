@@ -13,6 +13,7 @@ Read the entire README, including the assessment requirements, before beginning.
 
 ## Exam rules and support
 
+- **GenAI** usage is **not permitted** for this final exam.
 - Work **individually**. You may reuse material from your own previous labs, but you must comply with [University of Waterloo Policy 71](https://uwaterloo.ca/secretariat/policies-procedures-guidelines/policy-71).
 - **Ask questions on [Piazza](https://piazza.com/uwaterloo.ca/fall2026/mte544), not by email. All questions related to the take-home exam via email will not be answered.** Use public questions unless the question contains identifying information (e.g., your name in a screenshot) or part of your solution. Private questions without such information may be redirected to the public forum.
 - You may request a **maximum 15-minute individual meeting** with the teaching team between **December 4 and December 10**. Please request meetings at least 12 hours in advance when possible. Include all three contacts so the first available person can reply: 

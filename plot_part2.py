@@ -11,7 +11,7 @@ A_PF = "part2_data/eval_a_Particle.csv"
 B_ODOM = "part2_data/eval_b_rawSensor.csv"
 B_PF = "part2_data/eval_b_Particle.csv"
 B_N50 = "part2_data/eval_b_Particle_n50.csv"
-B_SIG8 = "part2_data/eval_b_Particle_laser_sig_3.csv"
+B_SIG3 = "part2_data/eval_b_Particle_laser_sig_3.csv"
 
 # goal a and goal b
 GOAL_A = (0.014, 3.443)
@@ -81,7 +81,7 @@ fig3, ax1 = plt.subplots(figsize=(9, 4))
 for path, style, label in [
     (B_PF, "C0-", "Default PF (N = 500, laser_sig= 0.10)"),
     (B_N50, "C1-", "PF with N = 50"),
-    (B_SIG8, "C2-", "PF with laser_sig=3"),
+    (B_SIG3, "C2-", "PF with laser_sig=3"),
 ]:
     d = load(path)
     if path != B_PF:
